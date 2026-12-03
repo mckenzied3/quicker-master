@@ -1,0 +1,84 @@
+{
+  "Id": "33333333-3333-4333-8333-333333333333",
+  "Presentation": {
+    "Title": "记住上次关键词的搜索",
+    "Description": "输入关键词去搜索，下次运行自动带出上次的关键词（状态存取 + 用户输入）。",
+    "Icon": "fa:Light_Search:#2b7abf"
+  },
+  "OperationType": "xAction",
+  "OperationPayload": {
+    "PayloadType": "xAction",
+    "LimitSingleInstance": true,
+    "SummaryExpression": "$$搜索 {keyword}",
+    "SubPrograms": [],
+    "Variables": [
+      { "Key": "lastKeyword", "Type": 0, "DefaultValue": "" },
+      { "Key": "keyword", "Type": 0, "DefaultValue": "" },
+      { "Key": "hasKeyword", "Type": 2, "DefaultValue": "false" },
+      { "Key": "saved", "Type": 2, "DefaultValue": "false" }
+    ],
+    "Steps": [
+      {
+        "StepRunnerKey": "sys:stateStorage",
+        "InputParams": {
+          "type": { "Value": "readActionState" },
+          "key": { "Value": "lastKeyword" },
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "value": "lastKeyword"
+        },
+        "Note": "取上次保存的关键词，没有就是空"
+      },
+      {
+        "StepRunnerKey": "sys:userInput",
+        "InputParams": {
+          "type": { "Value": "text" },
+          "prompt": { "Value": "搜索关键词" },
+          "defaultValue": { "Value": "$${lastKeyword}" },
+          "winLocation": { "Value": "WithMouse1" },
+          "submitWithReturn": { "Value": "true" },
+          "stopIfFail": { "Value": "true" }
+        },
+        "OutputParams": {
+          "textValue": "keyword",
+          "isSuccess": "hasKeyword"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:if",
+        "InputParams": {
+          "condition": { "Value": "$= {hasKeyword} && !string.IsNullOrWhiteSpace({keyword})" }
+        },
+        "OutputParams": {},
+        "IfSteps": [
+          {
+            "StepRunnerKey": "sys:openUrl",
+            "InputParams": {
+              "url": { "Value": "$$https://www.bing.com/search?q={keyword.UrlEncode()}" },
+              "browser": { "Value": "default" },
+              "stopIfFail": { "Value": "false" }
+            },
+            "OutputParams": {}
+          },
+          {
+            "StepRunnerKey": "sys:stateStorage",
+            "InputParams": {
+              "type": { "Value": "saveActionState" },
+              "key": { "Value": "lastKeyword" },
+              "value": { "VarKey": "keyword" },
+              "stopIfFail": { "Value": "false" }
+            },
+            "OutputParams": {
+              "isSuccess": "saved"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "Options": {
+    "EnableEvaluateVariable": false,
+    "LimitSingleInstance": true
+  }
+}

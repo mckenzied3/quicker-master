@@ -1,0 +1,52 @@
+﻿{
+  "ActionId": "71339ca5-aaae-46fb-8249-811ae4e98ea0",
+  "SharedActionId": "00000000-0000-0000-0000-000000000000",
+  "Title": "Chrome替换",
+  "Description": "结束 Chrome 后，用 new_chrome.exe 替换 chrome.exe 并保留备份",
+  "Keywords": "Chrome;替换;升级;new_chrome",
+  "ChangeLog": "v1.0.0 初始化",
+  "ShareUrl": "",
+  "Icon": "fa:Brands_Chrome:#4285F4",
+  "Variables": [
+    {
+      "Type": 0,
+      "Key": "appDir",
+      "DefaultValue": "",
+      "IsInput": true,
+      "Desc": "Chrome 安装目录，留空自动检测"
+    },
+    {
+      "Type": 0,
+      "Key": "rtn",
+      "DefaultValue": "",
+      "IsOutput": false,
+      "Desc": "返回值(自动)"
+    },
+    {
+      "Type": 0,
+      "Key": "errMessage",
+      "DefaultValue": "",
+      "IsOutput": false,
+      "Desc": "错误信息(自动)"
+    },
+    {
+      "Type": 0,
+      "Desc": "结果文本(自动)",
+      "IsOutput": false,
+      "Key": "text"
+    },
+    {
+      "Type": 0,
+      "Desc": "菜单参数(自动)",
+      "IsOutput": false,
+      "Key": "menuKey"
+    },
+    {
+      "Type": 2,
+      "Desc": "静默启动",
+      "DefaultValue": "true",
+      "IsInput": false,
+      "Key": "silent"
+    }
+  ]
+}

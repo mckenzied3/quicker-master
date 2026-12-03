@@ -1,0 +1,74 @@
+{
+  "Id": "11111111-1111-4111-8111-111111111111",
+  "Presentation": {
+    "Title": "剪贴板字数检查",
+    "Description": "读取剪贴板文本并提示字数；空剪贴板给出提醒。",
+    "Icon": "fa:Light_Clipboard:#39b54d"
+  },
+  "OperationType": "xAction",
+  "OperationPayload": {
+    "PayloadType": "xAction",
+    "LimitSingleInstance": true,
+    "SummaryExpression": "$$字数检查完成",
+    "SubPrograms": [],
+    "Variables": [
+      { "Key": "clipText", "Type": 0, "DefaultValue": "" },
+      { "Key": "readOk", "Type": 2, "DefaultValue": "false" },
+      { "Key": "charCount", "Type": 12, "DefaultValue": "0" }
+    ],
+    "Steps": [
+      {
+        "StepRunnerKey": "sys:getClipboardText",
+        "InputParams": {
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "output": "clipText",
+          "isSuccess": "readOk"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:textCounter",
+        "InputParams": {
+          "content": { "VarKey": "clipText" }
+        },
+        "OutputParams": {
+          "char": "charCount"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:if",
+        "InputParams": {
+          "condition": { "Value": "$= {readOk} && !string.IsNullOrWhiteSpace({clipText})" }
+        },
+        "OutputParams": {},
+        "IfSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Success" },
+              "placement": { "Value": "BottomCenter" },
+              "msg": { "Value": "$$剪贴板共 {charCount} 个字符：{clipText}" }
+            },
+            "OutputParams": {}
+          }
+        ],
+        "ElseSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Warning" },
+              "placement": { "Value": "BottomCenter" },
+              "msg": { "Value": "剪贴板里没有文本" }
+            },
+            "OutputParams": {}
+          }
+        ]
+      }
+    ]
+  },
+  "Options": {
+    "EnableEvaluateVariable": false,
+    "LimitSingleInstance": true
+  }
+}

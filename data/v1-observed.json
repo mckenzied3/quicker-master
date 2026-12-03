@@ -1,0 +1,30 @@
+{
+ "note": "105 个真实动作里用到、但 DocLite 模块表没列出的参数。DocLite 是社区镜像，漏项以真实动作为准；这些参数在 1.x 上可用度高于“未收录”的默认判断。",
+ "source": "getquicker.net 动作库 105 个动作（docs.getquicker.net/data/step-render/examples 快照）",
+ "inputs": {
+  "sys:tableoperation": [
+   "excelFilePath",
+   "startRowNum"
+  ],
+  "sys:keyInput": [
+   "holdMs"
+  ],
+  "sys:excelreadwrite": [
+   "createSheetIfNotExist"
+  ],
+  "sys:csscript": [
+   "scriptForLp"
+  ],
+  "sys:custompanel": [
+   "spacing"
+  ]
+ },
+ "subprogram_outputs_note": "sys:subprogram 的入参/出参用 var:<名字>，名字由子程序定义决定，目录无法枚举。",
+ "subprogram_note": "SubPrograms 元素结构（真实导出取证）：Id/Icon/Name/Description/SummaryExpression/CreateTimeUtc/LastEditTimeUtc/IsLocalEdited/Variables/Steps/SubPrograms/TemplateId/TemplateRevision/UseServerVersion/IsProtected/SharedId/ShareTimeUtc；入参出参就是变量上的 IsInput/IsOutput 标记。",
+ "public_subprogram_note": "跨动作/公共子程序调用写成 \"@@<SharedId>@<版本号>@<名字>\"，例如 zz@@5d5c208b-...@0@交互_时间窗口2；本地子程序直接写名字。",
+ "notes": {
+  "sys:regexExtract": "输出 key 带尾空格：'match1 '…'match5 '（文档镜像里被 strip 掉了）。校验器对输出名做 rstrip 比较。",
+  "sys:MsgBox.icon": "真实动作用到 Asterisk（Windows 标准图标），文档镜像的候选表没有它。",
+  "sys:custompanel.autoCollapse": "真实动作里写 \"0\"，文档镜像候选是 false/1；按可用处理。"
+ }
+}

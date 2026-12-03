@@ -1,0 +1,78 @@
+{
+  "name": "quicker-master",
+  "version": "1.3.0",
+  "summary": "统一的 Quicker 动作开发技能：组合动作（1.x/2.x 可导入 JSON + 静态校验 + 真实动作回归）与 C# 脚本动作（QK 扳手构建/发布）及混合写法",
+  "entrypoint": "SKILL.md",
+  "runtime": {
+    "python": ">=3.8",
+    "deps": "仅标准库",
+    "platform": "生成/校验跨平台；导入/构建/运行需 Windows + Quicker"
+  },
+  "data": {
+    "catalog-v1.json": "1.x 模块参数表（123 个模块，DocLite 镜像）",
+    "catalog.json": "2.x 模块参数表（176 个模块，官方快照）",
+    "v1-known-keys.json": "105 个真实动作里出现过的 key",
+    "v1-observed.json": "文档漏项、真实动作用过的参数与结构备注"
+  },
+  "scripts": {
+    "qk.py": "查目录 / 解释动作文件（categories/list/search/show/enum/diff/explain/keys/vars）",
+    "validate.py": "静态校验（默认 2.x，--v1 校 1.x）",
+    "check_corpus.py": "106 个真实动作回归",
+    "check_script_action.py": "脚本动作静态检查（JSON + 同名 .cs、Exec 签名、变量引用）",
+    "to_v1.py": "2.x 动作 → 1.x",
+    "v1schema.py": "1.x 结构构造器（ACTION/VARIABLE/STEP/SUBPROGRAM/CALL）",
+    "build.ps1": "调用 QK 扳手本地构建脚本动作",
+    "set_wrench.ps1": "写入本机 QK 扳手动作 ID",
+    "doctor.ps1": "环境自检",
+    "install.py": "安装到各 Agent 技能目录",
+    "build_bundle.py": "打包成可分发的 zip",
+    "paste_steps.ps1": "Windows：读写 quicker-action-steps 剪贴板格式",
+    "export_fontawesome_icons.ps1": "导出本机 Quicker 内置 FontAwesome 图标索引",
+    "search_fontawesome_icons.ps1": "按关键词搜索内置图标"
+  },
+  "templates": [
+    "action.v1.json",
+    "action.v2.json",
+    "basic_action.json",
+    "ui_action.cs",
+    "toast_notification_action.cs",
+    "toast_notification_action.json",
+    "sync_subprogram_action.cs",
+    "web_relay_action.cs",
+    "web_relay_action.json"
+  ],
+  "references": [
+    "routing.md",
+    "hybrid.md",
+    "v1-145.md",
+    "wire-format.md",
+    "values.md",
+    "modules.md",
+    "patterns.md",
+    "v1-menu-and-params.md",
+    "import-and-verify.md",
+    "quicker_development_guide.md",
+    "calling_subprograms.md",
+    "internal_modules.md",
+    "window_guidelines.md",
+    "cloud_sync_guide.md",
+    "publishing_workflow.md",
+    "reflection_discovery_experience.md",
+    "quicker_fontawesome_icons.md",
+    "quicker_fontawesome_icons.csv",
+    "quicker_internal_apis.csv"
+  ],
+  "tests": [
+    "tests/real-actions.json.gz",
+    "tests/real-action-big.json.gz",
+    "tests/actions/",
+    "tests/run_tests.ps1"
+  ],
+  "install": {
+    "dsh": "py scripts/install.py --target dsh",
+    "claude": "py scripts/install.py --target claude",
+    "cursor": "py scripts/install.py --target cursor",
+    "codex": "py scripts/install.py --target codex",
+    "project": "py scripts/install.py --target agents"
+  }
+}

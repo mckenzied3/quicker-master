@@ -1,0 +1,63 @@
+{
+  "Id": "00000000-0000-0000-0000-000000000000",
+  "Presentation": {
+    "Title": "动作名称",
+    "Description": "一句话说明这个动作做什么。",
+    "Icon": "fa:Light_Bolt:#6aaded"
+  },
+  "OperationType": "xAction",
+  "OperationPayload": {
+    "PayloadType": "xAction",
+    "LimitSingleInstance": true,
+    "SummaryExpression": "$$",
+    "SubPrograms": [],
+    "Variables": [
+      { "Key": "inputText", "Type": 0, "DefaultValue": "" },
+      { "Key": "ok", "Type": 2, "DefaultValue": "false" }
+    ],
+    "Steps": [
+      {
+        "StepRunnerKey": "sys:getClipboardText",
+        "InputParams": {
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "output": "inputText",
+          "isSuccess": "ok"
+        },
+        "Note": ""
+      },
+      {
+        "StepRunnerKey": "sys:if",
+        "InputParams": {
+          "condition": { "Value": "$= {ok} && !string.IsNullOrWhiteSpace({inputText})" }
+        },
+        "OutputParams": {},
+        "IfSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Success" },
+              "msg": { "Value": "$$拿到 {inputText}" }
+            },
+            "OutputParams": {}
+          }
+        ],
+        "ElseSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Warning" },
+              "msg": { "Value": "没有可处理的内容" }
+            },
+            "OutputParams": {}
+          }
+        ]
+      }
+    ]
+  },
+  "Options": {
+    "EnableEvaluateVariable": false,
+    "LimitSingleInstance": true
+  }
+}

@@ -1,0 +1,59 @@
+﻿{
+  "ActionId": "a1b2c3d4-1111-4222-8333-444455556666",
+  "SharedActionId": "00000000-0000-0000-0000-000000000000",
+  "Title": "自检-C#脚本动作",
+  "Description": "读取 inputText，计算 SHA256 并写回 digest；用于验证脚本动作的 JSON + 同名 .cs 构建链路。",
+  "Keywords": "自检,测试,SHA256,脚本动作",
+  "ChangeLog": "v1.0.0 初始化",
+  "ShareUrl": "",
+  "Icon": "fa:Solid_Vial:#6aaded",
+  "Variables": [
+    {
+      "Type": 0,
+      "Key": "inputText",
+      "DefaultValue": "quicker-master",
+      "IsInput": true,
+      "Desc": "要计算哈希的文本"
+    },
+    {
+      "Type": 0,
+      "Key": "digest",
+      "DefaultValue": "",
+      "IsOutput": true,
+      "Desc": "SHA256 结果（十六进制）"
+    },
+    {
+      "Type": 0,
+      "Desc": "结果文本(自动)",
+      "IsOutput": false,
+      "Key": "text"
+    },
+    {
+      "Type": 0,
+      "Desc": "返回值(自动)",
+      "IsOutput": false,
+      "Key": "rtn"
+    },
+    {
+      "Type": 0,
+      "Desc": "错误信息(自动)",
+      "IsOutput": false,
+      "Key": "errMessage"
+    },
+    {
+      "Type": 0,
+      "Desc": "菜单参数(自动)",
+      "IsOutput": false,
+      "Key": "menuKey"
+    },
+    {
+      "Type": 2,
+      "Desc": "静默启动",
+      "DefaultValue": "true",
+      "IsInput": false,
+      "Key": "silent"
+    }
+  ],
+  "Menus": {},
+  "References": []
+}

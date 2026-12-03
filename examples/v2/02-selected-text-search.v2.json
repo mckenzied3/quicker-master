@@ -1,0 +1,69 @@
+{
+  "Id": "22222222-2222-4222-8222-222222222222",
+  "Presentation": {
+    "Title": "选中文字搜索",
+    "Description": "把当前窗口选中的文字拿去 Bing 搜索；没选中就提示。",
+    "Icon": "fa:Solid_Search:#2b7abf"
+  },
+  "OperationType": "xAction",
+  "OperationPayload": {
+    "PayloadType": "xAction",
+    "LimitSingleInstance": true,
+    "SummaryExpression": "$$搜索：{selectedText}",
+    "SubPrograms": [],
+    "Variables": [
+      { "Key": "selectedText", "Type": 0, "DefaultValue": "" },
+      { "Key": "selectedEncoded", "Type": 0, "DefaultValue": "" },
+      { "Key": "gotText", "Type": 2, "DefaultValue": "false" }
+    ],
+    "Steps": [
+      {
+        "StepRunnerKey": "sys:getSelectedText",
+        "InputParams": {
+          "format": { "Value": "UnicodeText" },
+          "waitMs": { "Value": "300" },
+          "trim": { "Value": "true" },
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "output": "selectedText",
+          "outputEncoded": "selectedEncoded",
+          "isSuccess": "gotText"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:if",
+        "InputParams": {
+          "condition": { "VarKey": "gotText" }
+        },
+        "OutputParams": {},
+        "IfSteps": [
+          {
+            "StepRunnerKey": "sys:openUrl",
+            "InputParams": {
+              "url": { "Value": "$$https://www.bing.com/search?q={selectedEncoded}" },
+              "browser": { "Value": "default" },
+              "stopIfFail": { "Value": "false" }
+            },
+            "OutputParams": {}
+          }
+        ],
+        "ElseSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Warning" },
+              "placement": { "Value": "BottomCenter" },
+              "msg": { "Value": "没有拿到选中文字，先选中一段再运行。" }
+            },
+            "OutputParams": {}
+          }
+        ]
+      }
+    ]
+  },
+  "Options": {
+    "EnableEvaluateVariable": false,
+    "LimitSingleInstance": true
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "Id": "22222222-2222-4222-8222-222222222222",
+  "Presentation": {
+    "Title": "自检-剪贴板统计(2.x)",
+    "Description": "读取剪贴板、转大写并统计字符数；用于验证 2.x 组合动作格式与校验链路。",
+    "Icon": "fa:Light_Clipboard:#39b54d"
+  },
+  "OperationType": "xAction",
+  "OperationPayload": {
+    "PayloadType": "xAction",
+    "LimitSingleInstance": true,
+    "SummaryExpression": "$$剪贴板统计完成",
+    "SubPrograms": [],
+    "Variables": [
+      { "Key": "inputText", "Type": 0, "DefaultValue": "" },
+      { "Key": "upperText", "Type": 0, "DefaultValue": "" },
+      { "Key": "charCount", "Type": 12, "DefaultValue": "0" },
+      { "Key": "ok", "Type": 2, "DefaultValue": "false" }
+    ],
+    "Steps": [
+      {
+        "StepRunnerKey": "sys:getClipboardText",
+        "InputParams": {
+          "format": { "Value": "UnicodeText" },
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "output": "inputText",
+          "isSuccess": "ok"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:stringProcess",
+        "InputParams": {
+          "data": { "VarKey": "inputText", "Value": null },
+          "method": { "Value": "toUpper" },
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "output": "upperText"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:textCounter",
+        "InputParams": {
+          "content": { "VarKey": "upperText", "Value": null }
+        },
+        "OutputParams": {
+          "char": "charCount"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:if",
+        "InputParams": {
+          "condition": { "Value": "$= {ok} && !string.IsNullOrWhiteSpace({upperText})" }
+        },
+        "OutputParams": {},
+        "IfSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Success" },
+              "placement": { "Value": "BottomCenter" },
+              "msg": { "Value": "$$剪贴板 {charCount} 个字符，大写: {upperText}" }
+            },
+            "OutputParams": {}
+          }
+        ],
+        "ElseSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Warning" },
+              "placement": { "Value": "BottomCenter" },
+              "msg": { "Value": "剪贴板里没有文本" }
+            },
+            "OutputParams": {}
+          }
+        ]
+      }
+    ]
+  },
+  "Options": {
+    "EnableEvaluateVariable": false,
+    "LimitSingleInstance": true
+  }
+}

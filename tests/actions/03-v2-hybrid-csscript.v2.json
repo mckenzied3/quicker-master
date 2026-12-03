@@ -1,0 +1,84 @@
+{
+  "Id": "33333333-3333-4333-8333-333333333333",
+  "Presentation": {
+    "Title": "自检-2.x混合C#",
+    "Description": "2.x 组合动作里用 sys:csscript 执行 C#；用于验证混合写法与变量传参。",
+    "Icon": "fa:Light_Code:#6aaded"
+  },
+  "OperationType": "xAction",
+  "OperationPayload": {
+    "PayloadType": "xAction",
+    "LimitSingleInstance": true,
+    "SummaryExpression": "$$混合脚本完成",
+    "SubPrograms": [],
+    "Variables": [
+      { "Key": "inputText", "Type": 0, "DefaultValue": "" },
+      { "Key": "upperText", "Type": 0, "DefaultValue": "" },
+      { "Key": "ok", "Type": 2, "DefaultValue": "false" },
+      { "Key": "scriptOk", "Type": 2, "DefaultValue": "false" }
+    ],
+    "Steps": [
+      {
+        "StepRunnerKey": "sys:getClipboardText",
+        "InputParams": {
+          "format": { "Value": "UnicodeText" },
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "output": "inputText",
+          "isSuccess": "ok"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:csscript",
+        "InputParams": {
+          "mode": { "Value": "normal_roslyn" },
+          "script": {
+            "Value": "//.cs\nusing System;\nusing Quicker.Public;\npublic static string Exec(IStepContext context)\n{\n    string input = context.GetVarValue(\"inputText\") as string ?? \"\";\n    return input.ToUpperInvariant();\n}"
+          },
+          "paramValue": { "Value": "" },
+          "waitResp": { "Value": "true" },
+          "waitMs": { "Value": "10000" },
+          "stopIfFail": { "Value": "false" }
+        },
+        "OutputParams": {
+          "isSuccess": "scriptOk",
+          "rtn": "upperText"
+        }
+      },
+      {
+        "StepRunnerKey": "sys:if",
+        "InputParams": {
+          "condition": { "Value": "$= {ok} && {scriptOk} && !string.IsNullOrWhiteSpace({upperText})" }
+        },
+        "OutputParams": {},
+        "IfSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Success" },
+              "placement": { "Value": "BottomCenter" },
+              "msg": { "Value": "$$大写: {upperText}" }
+            },
+            "OutputParams": {}
+          }
+        ],
+        "ElseSteps": [
+          {
+            "StepRunnerKey": "sys:notify",
+            "InputParams": {
+              "type": { "Value": "Warning" },
+              "placement": { "Value": "BottomCenter" },
+              "msg": { "Value": "没有可处理的文本或脚本失败" }
+            },
+            "OutputParams": {}
+          }
+        ]
+      }
+    ]
+  },
+  "Options": {
+    "EnableEvaluateVariable": false,
+    "LimitSingleInstance": true
+  }
+}
