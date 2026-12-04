@@ -42,7 +42,7 @@ $QK = 本文件（SKILL.md）所在目录
 | 路径 | 内容 |
 | --- | --- |
 | `config.json` | `wrench_action_id`：本机「QK 扳手」动作 ID（路线 B 用） |
-| `data/catalog-v1.json` | 1.x 模块参数表（123 个） |
+| `data/catalog-v1.json` | 1.x 模块参数表（126 个，含真实动作补全） |
 | `data/catalog.json` | 2.x 模块参数表（176 个） |
 | `data/v1-known-keys.json` | 105 个真实 1.x 动作里出现过的 key |
 | `data/v1-observed.json` | 文档漏项、真实动作用过的参数 |

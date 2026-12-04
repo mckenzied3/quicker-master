@@ -1,7 +1,7 @@
 {
  "source": "DocLite.md (PassWordE/QuickerModuleDoc), 1.x 模块文档镜像",
  "schemaVersion": 1,
- "moduleCount": 123,
+ "moduleCount": 126,
  "modules": [
   {
    "key": "sys:activateProcessMainWindow",
@@ -2204,17 +2204,17 @@
      "key": "bmp",
      "name": "位图路径",
      "type": "Text",
-     "description": "需要在屏幕中查找的位图路径。位图必须和屏幕图像完全匹配，不能压缩。此时X、Y的值为相对于搜索位图的左上角的偏移。",
+     "description": "需要在屏幕中查找的位图路径。位图必须和屏幕图像完全匹配，不能压缩。此时X、Y的值为相对于搜索位图的左上角的偏移。（按操作类型需要，非必填）",
      "defaultValue": "",
-     "required": true
+     "required": false
     },
     {
      "key": "bmpVar",
      "name": "位图变量",
      "type": "Image",
-     "description": "需要在屏幕中查找的位图。位图必须和屏幕图像完全匹配，不能压缩。此时X、Y的值为相对于搜索位图的左上角的偏移。",
+     "description": "需要在屏幕中查找的位图。位图必须和屏幕图像完全匹配，不能压缩。此时X、Y的值为相对于搜索位图的左上角的偏移。（按操作类型需要，非必填）",
      "defaultValue": "",
-     "required": true
+     "required": false
     },
     {
      "key": "bmpTargetType",
@@ -2268,33 +2268,33 @@
      "key": "x",
      "name": "X",
      "type": "Integer",
-     "description": "水平方向的坐标/坐标偏移/移动距离(像素) 或 滚动数量（clicks。正值向右，负值向左）",
+     "description": "水平方向的坐标/坐标偏移/移动距离(像素) 或 滚动数量（clicks。正值向右，负值向左）（按操作类型需要，非必填）",
      "defaultValue": "0",
-     "required": true
+     "required": false
     },
     {
      "key": "y",
      "name": "Y",
      "type": "Integer",
-     "description": "垂直方向的坐标/坐标偏移/移动距离 或 滚动数量（clicks。正值向前，负值向后）",
+     "description": "垂直方向的坐标/坐标偏移/移动距离 或 滚动数量（clicks。正值向前，负值向后）（按操作类型需要，非必填）",
      "defaultValue": "0",
-     "required": true
+     "required": false
     },
     {
      "key": "xy",
      "name": "坐标",
      "type": "Text",
-     "description": "格式为：x,y，如：100,200。也可以使用百分比表示，如：50%,50% 表示屏幕中心。",
+     "description": "格式为：x,y，如：100,200。也可以使用百分比表示，如：50%,50% 表示屏幕中心。（按操作类型需要，非必填）",
      "defaultValue": "",
-     "required": true
+     "required": false
     },
     {
      "key": "xyForWin",
      "name": "相对坐标",
      "type": "Text",
-     "description": "格式为：x,y，如：100,200（相对于窗口左上角向右100，向下200）。也可以使用百分比表示，如：50%,50% 表示窗口中心。",
+     "description": "格式为：x,y，如：100,200（相对于窗口左上角向右100，向下200）。也可以使用百分比表示，如：50%,50% 表示窗口中心。（按操作类型需要，非必填）",
      "defaultValue": "",
-     "required": true
+     "required": false
     },
     {
      "key": "slowMove",
@@ -2308,9 +2308,9 @@
      "key": "extAction",
      "name": "移动后操作",
      "type": "Enum",
-     "description": "移动位置后，需要执行的动作",
+     "description": "移动位置后，需要执行的动作（按操作类型需要，非必填）",
      "defaultValue": "none",
-     "required": true
+     "required": false
     },
     {
      "key": "restoreMousePos",
@@ -5503,6 +5503,14 @@
      "type": "Boolean",
      "description": "用户取消后是否停止动作",
      "defaultValue": "True",
+     "required": false
+    },
+    {
+     "key": "helpLink",
+     "name": "帮助链接",
+     "type": "Text",
+     "description": "输入框旁的帮助链接，点击后在浏览器打开（实测 27 个动作使用）。",
+     "defaultValue": "",
      "required": false
     }
    ],
@@ -9900,6 +9908,14 @@
      "description": "等待此进程结束后再进行后续操作",
      "defaultValue": "False",
      "required": false
+    },
+    {
+     "key": "scriptParams",
+     "name": "脚本参数",
+     "type": "Text",
+     "description": "传给脚本的额外参数（实测真实动作使用）。",
+     "defaultValue": "",
+     "required": false
     }
    ],
    "outputs": [
@@ -11147,6 +11163,14 @@
      "description": "最长的等待返回结果的，毫秒数",
      "defaultValue": "10000",
      "required": true
+    },
+    {
+     "key": "arg_menu",
+     "name": "菜单参数",
+     "type": "Text",
+     "description": "通过右键菜单启动时传入的参数值（实测 3 个动作使用）。",
+     "defaultValue": "",
+     "required": false
     }
    ],
    "outputs": [
@@ -11278,6 +11302,14 @@
      "type": "Boolean",
      "description": "失败后是否停止动作",
      "defaultValue": "True",
+     "required": false
+    },
+    {
+     "key": "pythonPath",
+     "name": "Python 解释器路径",
+     "type": "Text",
+     "description": "指定 python.exe 路径；留空使用系统默认（实测 9 个动作使用）。",
+     "defaultValue": "",
      "required": false
     }
    ],
@@ -13380,6 +13412,14 @@
      "description": "",
      "defaultValue": "",
      "required": false
+    },
+    {
+     "key": "waitMs",
+     "name": "等待时间(ms)",
+     "type": "Text",
+     "description": "执行后等待结果的时间，毫秒；与 waitResp 配合使用（实测真实动作两者同时出现）。",
+     "defaultValue": "10000",
+     "required": false
     }
    ],
    "outputs": [
@@ -13394,6 +13434,12 @@
      "name": "ProgId",
      "type": "Text",
      "description": "获取程序的Progld，可用于在C#里得到对应的Application对象。"
+    },
+    {
+     "key": "resp",
+     "name": "返回内容",
+     "type": "Text",
+     "description": "VBA 宏执行后的返回值文本（实测 68 个动作使用）。"
     }
    ],
    "selections": {
@@ -14033,6 +14079,14 @@
      "name": "窗口尺寸/位置",
      "type": "Text",
      "description": "设置选择窗口的最大尺寸，格式为：宽度，高度。。支持像素数值或屏幕宽高百分比，详情请参考模块文档。",
+     "defaultValue": "",
+     "required": false
+    },
+    {
+     "key": "sheetName",
+     "name": "工作表名称",
+     "type": "Text",
+     "description": "导入 Excel 时指定工作表；留空用第一个工作表（实测真实动作使用）。",
      "defaultValue": "",
      "required": false
     }
@@ -15069,6 +15123,200 @@
      ]
     }
    }
+  },
+  {
+   "key": "sys:chromecontrol",
+   "name": "Chrome 控制",
+   "category": null,
+   "categoryName": null,
+   "stepType": "Action",
+   "inputs": [
+    {
+     "key": "operation",
+     "name": "操作",
+     "type": "Enum",
+     "description": "要执行的浏览器操作。",
+     "defaultValue": "",
+     "required": true
+    },
+    {
+     "key": "tabId",
+     "name": "标签页ID",
+     "type": "Text",
+     "description": "目标标签页；留空表示当前标签页。",
+     "defaultValue": "",
+     "required": false
+    },
+    {
+     "key": "script",
+     "name": "脚本",
+     "type": "Text",
+     "description": "operation=执行脚本时运行的 JS 代码。",
+     "defaultValue": "",
+     "required": false
+    },
+    {
+     "key": "timeoutMs",
+     "name": "超时(ms)",
+     "type": "Text",
+     "description": "等待浏览器扩展响应的最长时间。",
+     "defaultValue": "10000",
+     "required": false
+    },
+    {
+     "key": "waitComplete",
+     "name": "等待完成",
+     "type": "Boolean",
+     "description": "是否等待页面/脚本执行完成。",
+     "defaultValue": "1",
+     "required": false
+    }
+   ],
+   "outputs": [
+    {
+     "key": "isSuccess",
+     "name": "是否成功",
+     "type": "Boolean",
+     "description": ""
+    },
+    {
+     "key": "rawResponse",
+     "name": "原始响应",
+     "type": "Text",
+     "description": "扩展返回的原始 JSON。"
+    },
+    {
+     "key": "tabId",
+     "name": "标签页ID",
+     "type": "Text",
+     "description": ""
+    },
+    {
+     "key": "windowId",
+     "name": "窗口ID",
+     "type": "Text",
+     "description": ""
+    },
+    {
+     "key": "url",
+     "name": "网址",
+     "type": "Text",
+     "description": ""
+    },
+    {
+     "key": "title",
+     "name": "标题",
+     "type": "Text",
+     "description": ""
+    },
+    {
+     "key": "favicon",
+     "name": "图标地址",
+     "type": "Text",
+     "description": ""
+    },
+    {
+     "key": "browser",
+     "name": "浏览器",
+     "type": "Text",
+     "description": ""
+    },
+    {
+     "key": "extVersion",
+     "name": "扩展版本",
+     "type": "Text",
+     "description": ""
+    }
+   ],
+   "selections": {}
+  },
+  {
+   "key": "sys:translation",
+   "name": "翻译",
+   "category": null,
+   "categoryName": null,
+   "stepType": "Action",
+   "inputs": [
+    {
+     "key": "operation",
+     "name": "操作",
+     "type": "Enum",
+     "description": "翻译操作类型。",
+     "defaultValue": "",
+     "required": true
+    },
+    {
+     "key": "text",
+     "name": "待翻译文本",
+     "type": "Text",
+     "description": "",
+     "defaultValue": "",
+     "required": false
+    },
+    {
+     "key": "srcLang",
+     "name": "源语言",
+     "type": "Text",
+     "description": "",
+     "defaultValue": "auto",
+     "required": false
+    },
+    {
+     "key": "dstLang",
+     "name": "目标语言",
+     "type": "Text",
+     "description": "",
+     "defaultValue": "zh",
+     "required": false
+    },
+    {
+     "key": "vendor",
+     "name": "翻译服务",
+     "type": "Text",
+     "description": "",
+     "defaultValue": "",
+     "required": false
+    },
+    {
+     "key": "vendorList",
+     "name": "翻译服务列表",
+     "type": "Text",
+     "description": "参与翻译的服务/引擎列表，可用表达式拼接（真实动作里为 $=String.Join(\",\", {vendors})）。",
+     "defaultValue": "",
+     "required": false
+    }
+   ],
+   "outputs": [
+    {
+     "key": "isSuccess",
+     "name": "是否成功",
+     "type": "Boolean",
+     "description": ""
+    },
+    {
+     "key": "resultText",
+     "name": "翻译结果",
+     "type": "Text",
+     "description": ""
+    },
+    {
+     "key": "rawData",
+     "name": "原始数据",
+     "type": "Text",
+     "description": ""
+    }
+   ],
+   "selections": {}
+  },
+  {
+   "key": "sys:textSelectTools",
+   "name": "文本选择工具",
+   "category": null,
+   "categoryName": null,
+   "stepType": "Action",
+   "inputs": [],
+   "outputs": [],
+   "selections": {}
   }
  ]
 }

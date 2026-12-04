@@ -9,7 +9,7 @@
   python3 validate.py --v1 --all-warnings 文件  # 逐条列出所有 warning（默认按类合并）
 
 2.x 对照 data/catalog.json（176 模块官方目录）；
-1.x 对照 data/catalog-v1.json（123 模块 DocLite 镜像）+ data/v1-known-keys.json
+1.x 对照 data/catalog-v1.json（126 模块 DocLite 镜像 + 真实动作补全）+ data/v1-known-keys.json
 （105 个真实 1.x 动作里出现过的 key，参数未收录时降级为 warn）。
 
 退出码: 0 通过（可能有 warning）；1 有 error；2 文件/参数问题。
@@ -113,6 +113,10 @@ def validate(action: object, catalog: dict, v1: bool, strict: bool = False) -> t
     def warn(msg: str) -> None:
         warnings.append(msg)
 
+    if isinstance(action, list):
+        info["shape"] = "1.x 动作列表（非组合动作定义）"
+        warn("根节点是数组：这是动作列表（如子程序集合/文件夹内容），已跳过组合动作深度校验。")
+        return errors, warnings, info
     if not isinstance(action, dict):
         return ["根节点必须为 JSON 对象。"], warnings, info
 
@@ -168,6 +172,11 @@ def validate(action: object, catalog: dict, v1: bool, strict: bool = False) -> t
     if not isinstance(payload, dict):
         fail("动作定义部分必须是对象。")
         return errors, warnings, info
+    if "Variables" not in payload and "Steps" not in payload:
+        info["shape"] = "非组合动作定义（简单动作参数）"
+        warn("没有 Variables/Steps：按简单动作参数（如 RunScriptFile/OpenUrl/RunProgram）处理，跳过深度校验。")
+        return errors, warnings, info
+
     struct_ok = True
     if not isinstance(payload.get("Variables"), list):
         fail("Variables 必须为数组。")
@@ -287,7 +296,11 @@ def validate(action: object, catalog: dict, v1: bool, strict: bool = False) -> t
                         fail(f"{ploc}: Value 必须保持字符串格式（数字/布尔也写成字符串），当前 {type(value).__name__}")
                     has_var = isinstance(entry.get("VarKey"), str) and entry["VarKey"]
                     if not has_value and not has_var:
-                        fail(f"{ploc}: 必须提供 Value 或 VarKey")
+                        pdef0 = input_defs.get(param_key) or {}
+                        if pdef0 and not pdef0.get("required", False):
+                            warn(f"{ploc}: Value/VarKey 都为空（可选参数未使用），1.x 真实动作里常见。")
+                        else:
+                            fail(f"{ploc}: 必须提供 Value 或 VarKey")
                         continue
                     pdef = input_defs.get(param_key) or {}
                     mode = pdef.get("variableMode")
@@ -332,21 +345,21 @@ def validate(action: object, catalog: dict, v1: bool, strict: bool = False) -> t
                     if len(parts) != 3 or not GUID_RE.match(parts[0]):
                         warn(f'{loc}: 公共子程序引用格式应为 @@<SharedId>@<版本>@<名字>，当前 "{target}"')
                 else:
-                    info = sub_index.get(target)
-                    if info is None:
+                    sub_info = sub_index.get(target)
+                    if sub_info is None:
                         warn(f'{loc}: 调用的子程序 "{target}" 不在本动作的 SubPrograms 里（可能是公共子程序或未定义）')
                     else:
                         for pk in inputs:
                             if not pk.startswith("var:"):
                                 continue
                             pname = pk[4:]
-                            if info["inputs"] and pname not in info["inputs"]:
+                            if sub_info["inputs"] and pname not in sub_info["inputs"]:
                                 warn(f'{loc}: 传参 var:{pname} 不在子程序 "{target}" 的入参里（IsInput 变量）')
                         for ok in (step.get("OutputParams") or {}):
                             if not ok.startswith("var:"):
                                 continue
                             oname = ok[4:]
-                            if info["outputs"] and oname not in info["outputs"]:
+                            if sub_info["outputs"] and oname not in sub_info["outputs"]:
                                 warn(f'{loc}: 接收 var:{oname} 不在子程序 "{target}" 的出参里（IsOutput 变量）')
 
             outputs = step.get("OutputParams") or {}
@@ -544,3 +557,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+

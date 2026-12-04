@@ -1,6 +1,22 @@
 # 变更记录
 
+## 1.3.1 — 真实动作语料驱动的校验修复与目录补齐
+
+用本机导出的 230 个真实 1.x 动作（含 155 个组合动作定义）回归 `validate.py --v1`，修复误报与崩溃：
+
+- 修复 `validate.py` 崩溃：`walk()` 里 `info = sub_index.get(target)` 覆盖了外层 `info`，遇到目录未收录的模块时抛 `UnboundLocalError`，整批校验中断
+- 数组根节点（子程序集合 / 文件夹内容）识别为「动作列表」，不再直接报错
+- 简单动作参数（RunScriptFile / OpenUrl / RunProgram 的配置 JSON）缺少 `Variables`/`Steps` 时按「非组合动作定义」跳过，不再报结构错误
+- 可选参数写成 `{"VarKey": null, "Value": null}` 由 error 降级为 warning（真实动作里常见）
+- `catalog-v1.json` 补齐（123 → 126 模块）：
+  - `sys:officehelper`：输入 `waitMs`、输出 `resp`
+  - `sys:userInput.helpLink`、`sys:pythonscript.pythonPath`、`sys:csscript.arg_menu`、`sys:tableoperation.sheetName`、`sys:runScript.scriptParams`
+  - `sys:mouse` 的 `bmp`/`bmpVar`/`x`/`y`/`xy`/`xyForWin`/`extAction` 改为非必填（按操作类型需要）
+  - 新增 `sys:chromecontrol`、`sys:translation`、`sys:textSelectTools`
+- 回归：106 个语料仍 106/106，examples v1/v2 全通过，230 个真实动作 0 error
+
 ## 1.3.0 — 混合动作修复与版本纠正
+
 
 - 修复 `sys:csscript` 混合模板：首行 `//.cs`、补 `paramValue`/`waitMs`、`Exec` 返回值接 `rtn` 而不是 `resp`
 - 新增校验提示：缺 `//.cs`、`Exec` 有 `return` 却把输出接 `resp`、低权限模式没用 `scriptForLp`

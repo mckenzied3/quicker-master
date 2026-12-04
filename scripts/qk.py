@@ -2,7 +2,7 @@
 """查 Quicker 模块目录。
 
 两套目录，按客户端版本选：
-  --v1 / QK_CATALOG=v1   1.x 线（1.45.5 等）：data/catalog-v1.json（123 个模块，DocLite 镜像）
+  --v1 / QK_CATALOG=v1   1.x 线（1.45.5 等）：data/catalog-v1.json（126 个模块，DocLite 镜像 + 真实动作补全）
   默认                   2.x 线：data/catalog.json（176 个模块，官方 catalog 快照）
 
 用法:
